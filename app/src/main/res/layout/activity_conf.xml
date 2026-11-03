@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center" android:padding="28dp"
+    android:background="#101827">
+    <EditText android:id="@+id/etTelefonoConfig" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="Ej. 600 123 456" android:inputType="phone"
+        android:textColor="#FFFFFF" android:textColorHint="#8A9AAF" android:backgroundTint="#35C6B0"
+        android:padding="14dp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="El número se guardará en este dispositivo mediante preferencias compartidas."
+        android:textColor="#9FB3C8" android:textSize="12sp" android:layout_marginTop="10dp" android:layout_marginBottom="26dp" />
+    <Button android:id="@+id/btnGuardarConfig" android:layout_width="match_parent"
+        android:layout_height="58dp" android:text="GUARDAR Y CONTINUAR"
+        android:textStyle="bold" android:textColor="#101827" android:backgroundTint="#35C6B0" />
+</LinearLayout>

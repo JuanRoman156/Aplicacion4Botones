@@ -1,0 +1,92 @@
+GUION DEL VIDEO DEMOSTRATIVO – SOSPHONE
+Duración recomendada: 4–6 minutos
+
+ANTES DE GRABAR
+- Abre el proyecto SOSPhone en Android Studio y ejecútalo.
+- Ten preparados dos emuladores: uno con API 22 (o inferior a 23) y otro con API 23 o superior.
+- Ten también preparado un teléfono físico.
+- En el teléfono/emulador de llamadas, utiliza un número de prueba al que tengas permiso para llamar. La acción ACTION_CALL puede iniciar una llamada real.
+- No muestres datos personales ni números privados durante la grabación.
+
+1. PRESENTACIÓN (20–30 segundos)
+“Esta es SOSPhone, una aplicación Android que permite configurar un número de teléfono y acceder rápidamente a varias acciones mediante Intents. La aplicación utiliza Activities, SharedPreferences y paso de datos entre pantallas.”
+
+2. ACTIVITY DE CONFIGURACIÓN Y PREFERENCIAS (40–60 segundos)
+- Muestra la pantalla inicial de configuración.
+- Introduce un número de teléfono de prueba y guarda la configuración.
+- Explica que el dato se almacena mediante SharedPreferences.
+- Cierra y vuelve a abrir la aplicación (o vuelve a la pantalla) para demostrar que la preferencia se conserva.
+- Pulsa el botón para continuar a la pantalla principal.
+
+Locución sugerida:
+“En el primer Activity el usuario configura el número. Lo guardamos con SharedPreferences para recuperarlo posteriormente, incluso al volver a abrir la aplicación.”
+
+3. PANTALLA PRINCIPAL Y DISEÑO (30–40 segundos)
+- Enseña la imagen central, los colores, los textos y los botones.
+- Explica brevemente la función de cada botón.
+- Muestra el acceso para regresar a configuración.
+
+4. INTENT EXPLÍCITO Y PASO DE DATOS (40–60 segundos)
+- Pulsa el botón de llamada para abrir LlamadaActivity.
+- Señala el texto grande y el botón con el icono de teléfono.
+- Explica que MainActivity inicia LlamadaActivity mediante un Intent explícito.
+- Explica que los datos se envían agrupados con putExtras() y se recuperan en el Activity destino.
+- Usa el botón de volver para regresar.
+
+Locución sugerida:
+“El Intent explícito indica exactamente qué Activity se debe abrir. Además, enviamos los datos en un Bundle mediante putExtras y los recuperamos en la segunda pantalla.”
+
+5. LLAMADA Y PERMISOS (60–90 segundos)
+- Pulsa el botón de llamada.
+- En API 23 o superior, muestra la solicitud del permiso telefónico y acepta para continuar.
+- Explica que si el permiso se deniega, la aplicación debe informar al usuario y no intentar llamar.
+- En API inferior a 23, muestra el flujo compatible con esa versión.
+- Si es posible, realiza la prueba en un dispositivo físico. Evita llamar a servicios de emergencia; usa únicamente un número de prueba autorizado.
+
+IMPORTANTE:
+- Para realizar una llamada directa se utiliza ACTION_CALL y se requiere CALL_PHONE.
+- En API 23 o superior el permiso peligroso se solicita en tiempo de ejecución.
+- En versiones anteriores a API 23, los permisos declarados en el manifiesto se concedían durante la instalación.
+- Comprueba que la llamada realmente se inicia; no basta con mostrar la pantalla de llamada.
+
+6. INTENTS IMPLÍCITOS (60–90 segundos)
+Demuestra cada botón por separado:
+- URL: introduce o muestra la dirección web y pulsa el botón. Debe abrirse el navegador.
+- Alarma: pulsa el botón y muestra la aplicación Reloj con la alarma programada para dentro de dos minutos. Si Android solicita confirmación o permiso para alarmas exactas, explica lo que aparece.
+- Correo: pulsa el botón y muestra la aplicación de correo compatible con el Intent. No es necesario enviar ningún mensaje.
+
+Locución sugerida:
+“Estos son Intents implícitos: no indicamos una Activity concreta, sino la acción que queremos realizar. Android ofrece una aplicación capaz de resolverla.”
+
+7. REGRESO A CONFIGURACIÓN Y FLAGS (20–30 segundos)
+- Desde la pantalla principal, pulsa la opción de configuración.
+- Muestra que se vuelve al primer Activity y que el número guardado sigue disponible.
+- Explica brevemente el flag utilizado y su efecto en la pila de Activities, comprobándolo con el botón Atrás.
+
+8. PRUEBAS EN VERSIONES Y DISPOSITIVOS (30–45 segundos)
+- Enseña la ejecución en el emulador con API inferior a 23.
+- Enseña la ejecución en el emulador con API 23 o superior y la petición del permiso.
+- Enseña brevemente la aplicación ejecutándose en un dispositivo físico.
+- No afirmes que una prueba se ha realizado si no aparece en la grabación.
+
+9. CIERRE (10–15 segundos)
+“Con esto queda demostrada la configuración mediante preferencias compartidas, la comunicación entre Activities con putExtras, los Intents explícitos e implícitos, la gestión de permisos y la compatibilidad entre versiones de Android.”
+
+LISTA DE COMPROBACIÓN PARA LA ENTREGA
+[ ] El proyecto compila y se ejecuta.
+[ ] La configuración se conserva al cerrar y abrir la aplicación.
+[ ] putExtras() y la recuperación del Bundle funcionan.
+[ ] El Intent explícito abre el Activity correcto y los datos llegan.
+[ ] La URL abre el navegador.
+[ ] La alarma queda programada para dentro de dos minutos.
+[ ] El correo abre una aplicación compatible.
+[ ] La llamada funciona con permiso concedido.
+[ ] La denegación del permiso se gestiona sin cierre inesperado.
+[ ] Se ha probado API inferior a 23.
+[ ] Se ha probado API 23 o superior.
+[ ] Se ha probado en un dispositivo físico.
+[ ] El repositorio GitHub contiene el proyecto y documentación.
+[ ] El vídeo muestra las pruebas reales.
+
+NOTA
+Adapta la explicación a los nombres y al comportamiento exacto de los botones de tu versión final. No declares en el vídeo una funcionalidad como probada hasta haberla ejecutado.

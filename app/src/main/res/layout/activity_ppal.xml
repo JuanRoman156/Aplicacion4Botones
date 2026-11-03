@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="#0A0E17">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_horizontal" android:padding="20dp">
+        <ImageView android:id="@+id/ivHero" android:layout_width="match_parent"
+            android:layout_height="280dp" android:layout_marginBottom="12dp"
+            android:scaleType="fitCenter" android:src="@drawable/hollow_character"
+            android:contentDescription="Imagen identificativa de SOSPhone" />
+        <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:columnCount="2" android:alignmentMode="alignMargins" android:useDefaultMargins="true">
+            <Button android:id="@+id/btnLlamada" android:layout_width="0dp" android:layout_height="86dp"
+                android:layout_columnWeight="1" android:text="LLAMAR" android:textAllCaps="false"
+                android:textColor="#FFFFFF" android:backgroundTint="#B83F50" />
+            <Button android:id="@+id/btnUrl" android:layout_width="0dp" android:layout_height="86dp"
+                android:layout_columnWeight="1" android:text="ABRIR WEB" android:textAllCaps="false"
+                android:textColor="#FFFFFF" android:backgroundTint="#176B78" />
+            <Button android:id="@+id/btnAlarma" android:layout_width="0dp" android:layout_height="86dp"
+                android:layout_columnWeight="1" android:text="ALARMA 2 MIN" android:textAllCaps="false"
+                android:textColor="#FFFFFF" android:backgroundTint="#6956A5" />
+            <Button android:id="@+id/btnExtra" android:layout_width="0dp" android:layout_height="86dp"
+                android:layout_columnWeight="1" android:text="ENVIAR CORREO" android:textAllCaps="false"
+                android:textColor="#FFFFFF" android:backgroundTint="#276B50" />
+        </GridLayout>
+        <EditText android:id="@+id/etUrl" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="Dirección web (ej. www.android.com)" android:inputType="textUri"
+            android:singleLine="true" android:textColor="#FFFFFF" android:textColorHint="#9FB3C8"
+            android:backgroundTint="#35C6B0" android:layout_marginTop="12dp" />
+        <Button android:id="@+id/btnConfiguracion" android:layout_width="match_parent"
+            android:layout_height="56dp" android:text="⚙  VOLVER A CONFIGURACIÓN"
+            android:textAllCaps="false" android:textColor="#FFFFFF" android:backgroundTint="#273449"
+            android:layout_marginTop="12dp" android:layout_marginBottom="12dp" />
+    </LinearLayout>
+</ScrollView>
