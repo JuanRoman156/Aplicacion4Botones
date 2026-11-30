@@ -3,57 +3,75 @@ package com.example.sosphone
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.provider.AlarmClock
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import android.app.AlarmManager
-import android.app.PendingIntent
-import android.content.Context
-import android.os.Build
-import android.provider.AlarmClock
-
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
-    companion object { const val EXTRA_TELEFONO = "EXTRA_TELEFONO" }
-    private var telefonoRecibido: String = ""
+
+    companion object {
+        const val EXTRA_TELEFONO = "EXTRA_TELEFONO"
+    }
+
+    private var telefonoRecibido = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ppal)
 
-        if (Build.VERSION.SDK_INT >= 33 &&
-            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
-        ) {
-            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 3001)
-        }
+        val preferencias = getSharedPreferences("MisPrefs", MODE_PRIVATE)
 
         telefonoRecibido = intent.getStringExtra(EXTRA_TELEFONO)
-            ?: getSharedPreferences("MisPrefs", MODE_PRIVATE).getString("telefono", "").orEmpty()
+            ?: preferencias.getString("telefono", "").orEmpty()
 
         val urlInput = findViewById<EditText>(R.id.etUrl)
-        findViewById<Button>(R.id.btnLlamada).setOnClickListener {
-            val extras = Bundle().apply { putString(LlamadaActivity.EXTRA_PHONE_NUMBER, telefonoRecibido) }
-            val callScreen = Intent(this, LlamadaActivity::class.java).apply {
-                putExtras(extras)
-                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+
+        val fecha = preferencias.getLong("fecha_sesion", 0L)
+
+        findViewById<TextView>(R.id.tvFechaConfig).text =
+            if (fecha > 0L) {
+                "Día de sesión: " +
+                        SimpleDateFormat("dd", Locale("es", "ES")).format(Date(fecha))
+            } else {
+                "Configura tu día de sesión"
             }
-            startActivity(callScreen)
+
+        findViewById<Button>(R.id.btnLlamada).setOnClickListener {
+            val intent = Intent(this, LlamadaActivity::class.java)
+            intent.putExtra(LlamadaActivity.EXTRA_PHONE_NUMBER, telefonoRecibido)
+            startActivity(intent)
         }
 
         findViewById<Button>(R.id.btnUrl).setOnClickListener {
-            var address = urlInput.text.toString().trim()
-            if (address.isBlank()) address = "https://www.android.com"
-            if (!address.startsWith("http://") && !address.startsWith("https://")) address = "https://$address"
+            var direccion = urlInput.text.toString().trim()
+
+            if (direccion.isBlank()) {
+                direccion = "https://www.android.com"
+            }
+
+            if (!direccion.startsWith("http://") &&
+                !direccion.startsWith("https://")) {
+                direccion = "https://$direccion"
+            }
+
             try {
-                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)))
-            } catch (_: Exception) {
-                Toast.makeText(this, "No se ha encontrado un navegador", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(direccion)))
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this,
+                    "No se ha encontrado un navegador",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
 
         findViewById<Button>(R.id.btnAlarma).setOnClickListener {
-
             val alarmaIntent = Intent(AlarmClock.ACTION_SET_TIMER).apply {
                 putExtra(AlarmClock.EXTRA_LENGTH, 120)
                 putExtra(AlarmClock.EXTRA_MESSAGE, "Alarma SOSPhone")
@@ -62,17 +80,11 @@ class MainActivity : AppCompatActivity() {
 
             try {
                 startActivity(alarmaIntent)
-            } catch (e: android.content.ActivityNotFoundException) {
-                Toast.makeText(
-                    this,
-                    "No tienes una aplicación de reloj instalada",
-                    Toast.LENGTH_LONG
-                ).show()
             } catch (e: Exception) {
                 Toast.makeText(
                     this,
-                    "Error al abrir el reloj: ${e.message}",
-                    Toast.LENGTH_LONG
+                    "No se puede abrir el reloj",
+                    Toast.LENGTH_SHORT
                 ).show()
             }
         }
@@ -80,19 +92,34 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnExtra).setOnClickListener {
             val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
                 data = Uri.parse("mailto:")
-                putExtra(Intent.EXTRA_EMAIL, arrayOf(""))
                 putExtra(Intent.EXTRA_SUBJECT, "Contacto desde SOSPhone")
-                putExtra(Intent.EXTRA_TEXT, "Hola, estoy utilizando SOSPhone.")
+                putExtra(
+                    Intent.EXTRA_TEXT,
+                    "Hola, estoy utilizando SOSPhone."
+                )
             }
-            try { startActivity(emailIntent) }
-            catch (_: Exception) { Toast.makeText(this, "No hay aplicación de correo instalada", Toast.LENGTH_SHORT).show() }
+
+            try {
+                startActivity(emailIntent)
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this,
+                    "No hay aplicación de correo instalada",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        findViewById<Button>(R.id.btnBaraja).setOnClickListener {
+            startActivity(Intent(this, BarajaActivity::class.java))
+        }
+
+        findViewById<Button>(R.id.btnChistes).setOnClickListener {
+            startActivity(Intent(this, ChistesActivity::class.java))
         }
 
         findViewById<Button>(R.id.btnConfiguracion).setOnClickListener {
-            val configIntent = Intent(this, ConfigActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            }
-            startActivity(configIntent)
+            startActivity(Intent(this, ConfigActivity::class.java))
             finish()
         }
     }
@@ -100,6 +127,7 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        telefonoRecibido = intent.getStringExtra(EXTRA_TELEFONO) ?: telefonoRecibido
+        telefonoRecibido = intent.getStringExtra(EXTRA_TELEFONO)
+            ?: telefonoRecibido
     }
 }

@@ -1,16 +1,95 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:gravity="center" android:padding="28dp"
-    android:background="#101827">
-    <EditText android:id="@+id/etTelefonoConfig" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:hint="Ej. 600 123 456" android:inputType="phone"
-        android:textColor="#FFFFFF" android:textColorHint="#8A9AAF" android:backgroundTint="#35C6B0"
-        android:padding="14dp" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="El número se guardará en este dispositivo mediante preferencias compartidas."
-        android:textColor="#9FB3C8" android:textSize="12sp" android:layout_marginTop="10dp" android:layout_marginBottom="26dp" />
-    <Button android:id="@+id/btnGuardarConfig" android:layout_width="match_parent"
-        android:layout_height="58dp" android:text="GUARDAR Y CONTINUAR"
-        android:textStyle="bold" android:textColor="#101827" android:backgroundTint="#35C6B0" />
-</LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101827"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CONFIGURACIÓN"
+            android:textColor="#FFFFFF"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="30dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Teléfono de emergencia"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etTelefonoConfig"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:hint="Introduce un teléfono"
+            android:inputType="phone"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:backgroundTint="#35C6B0"
+            android:padding="12dp"
+            android:layout_marginBottom="30dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selecciona la fecha"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <NumberPicker
+                android:id="@+id/pickerMes"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:theme="@style/NumberPickerWhite" />
+
+            <NumberPicker
+                android:id="@+id/pickerDia"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:theme="@style/NumberPickerWhite" />
+
+            <NumberPicker
+                android:id="@+id/pickerAnio"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:theme="@style/NumberPickerWhite" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnGuardarConfig"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="GUARDAR"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:backgroundTint="#273449"
+            android:layout_marginTop="30dp" />
+
+    </LinearLayout>
+
+</ScrollView>
